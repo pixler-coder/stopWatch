@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ChronoGlass — Ultra-premium stopwatch with Glassmorphism and Neo-Brutalism design. Futuristic luxury time measurement." />
+  <title>ChronoGlass — Premium Stopwatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ── Background system ── -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__vignette"></div>
+    <div class="bg__glow bg__glow--tl"></div>
+    <div class="bg__glow bg__glow--br"></div>
+    <div class="bg__noise"></div>
+    <canvas id="particle-field"></canvas>
+  </div>
+
+  <main class="shell" role="main">
+
+    <!-- ── Header ── -->
+    <header class="header" id="header">
+      <h1 class="header__title">ChronoGlass</h1>
+      <p class="header__sub">PRECISION TIMEKEEPER</p>
+    </header>
+
+    <!-- ── Main Card ── -->
+    <section class="card" id="stopwatch-card" aria-label="Stopwatch">
+
+      <!-- Timer panel -->
+      <div class="timer-panel" id="timer-panel">
+        <div class="timer" id="timer" role="timer" aria-live="off" aria-label="Elapsed time">
+          <div class="timer__block">
+            <span class="timer__digit" id="t-h1">0</span>
+            <span class="timer__digit" id="t-h2">0</span>
+            <span class="timer__label">HRS</span>
+          </div>
+          <span class="timer__colon" aria-hidden="true">:</span>
+          <div class="timer__block">
+            <span class="timer__digit" id="t-m1">0</span>
+            <span class="timer__digit" id="t-m2">0</span>
+            <span class="timer__label">MIN</span>
+          </div>
+          <span class="timer__colon" aria-hidden="true">:</span>
+          <div class="timer__block">
+            <span class="timer__digit" id="t-s1">0</span>
+            <span class="timer__digit" id="t-s2">0</span>
+            <span class="timer__label">SEC</span>
+          </div>
+          <span class="timer__colon timer__colon--dot" aria-hidden="true">.</span>
+          <div class="timer__block timer__block--ms">
+            <span class="timer__digit timer__digit--ms" id="t-ms1">0</span>
+            <span class="timer__digit timer__digit--ms" id="t-ms2">0</span>
+            <span class="timer__label">MS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status line -->
+      <div class="status-line" id="status-line">
+        <span class="status-line__indicator"></span>
+        <span class="status-line__text">IDLE</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="btn-row" id="controls" role="group" aria-label="Stopwatch controls">
+        <button class="btn btn--start" id="btn-start" aria-label="Start stopwatch">
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 21,12 7,20" /></svg>
+          START
+        </button>
+        <button class="btn btn--pause" id="btn-pause" aria-label="Pause stopwatch" hidden>
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="5" y="3" width="4.5" height="18" rx="1" />
+            <rect x="14.5" y="3" width="4.5" height="18" rx="1" />
+          </svg>
+          PAUSE
+        </button>
+        <button class="btn btn--lap" id="btn-lap" aria-label="Record lap" disabled>
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12,6 12,12 16,14" />
+          </svg>
+          LAP
+        </button>
+        <button class="btn btn--reset" id="btn-reset" aria-label="Reset stopwatch" disabled>
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          RESET
+        </button>
+      </div>
+
+      <!-- Keyboard shortcuts -->
+      <div class="kbd-bar" aria-hidden="true">
+        <span><kbd>SPACE</kbd> Start / Pause</span>
+        <span><kbd>L</kbd> Lap</span>
+        <span><kbd>R</kbd> Reset</span>
+      </div>
+    </section>
+
+    <!-- ── Lap History ── -->
+    <section class="laps" id="laps-section" aria-label="Lap history" hidden>
+      <div class="laps__card">
+        <div class="laps__head">
+          <h2 class="laps__title">LAP HISTORY</h2>
+          <span class="laps__count" id="lap-count">0</span>
+        </div>
+        <div class="laps__cols">
+          <span>#</span>
+          <span>LAP</span>
+          <span>TOTAL</span>
+        </div>
+        <ul class="laps__list" id="laps-list" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="foot" id="footer">
+      <p>CHRONOGLASS™ — PRECISION INSTRUMENTS</p>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
