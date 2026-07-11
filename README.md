@@ -111,7 +111,7 @@ webStopClock/
 
 ---
 ## webLink
-[text](https://chrononinja.netlify.app/)
+[https://chrononinja.netlify.app/]
 
 ---
 
